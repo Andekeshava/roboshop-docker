@@ -24,7 +24,7 @@ services:
     build: ./cart
     container_name: cart
     environment:
-      ENV REDIS_HOST: "redis"
+      REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
   mysql:
