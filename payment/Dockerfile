@@ -5,3 +5,4 @@ COPY *.py .
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 RUN ["gunicorn","--config","gunicorn.conf.py","--no-control-socket","payment:app"]
+#......
