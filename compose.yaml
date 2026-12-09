@@ -46,6 +46,7 @@ services:
     - mysql
   rabbitmq:
     image: rabbitmq:3.13
+    container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
