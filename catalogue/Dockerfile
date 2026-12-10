@@ -1,11 +1,11 @@
-FROM node:24.23.0-alphine3.24 AS builder
+FROM node:24.23.0-alpine3.24 AS builder
 #create /app directory and move inside /app
 WORKDIR /app
 COPY package.json ./
 COPY *.js ./
 RUN npm install
 
-FROM node:24.23.0-alphine3.24
+FROM node:24.23.0-alpine3.24
 WORKDIR /app
 COPY --from=builder /app /app
 EXPOSE 8080
