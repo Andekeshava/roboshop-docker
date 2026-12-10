@@ -1,11 +1,27 @@
-FROM node:24.23.0
+# FROM node:24.23.0
+# #create /app directory and move inside /app
+# EXPOSE 8080
+# WORKDIR /app
+# COPY package.json ./
+# COPY *.js ./
+# RUN npm install
+# ENV REDIS_HOST:"redis" \
+#     CATALOGUE_HOST:"catalogue" \
+#     CATALOGUE_PORT:"8080"
+# CMD ["node","server.js"]
+
+FROM node:24.23.0-alpine3.24 AS builder
 #create /app directory and move inside /app
-EXPOSE 8080
 WORKDIR /app
-COPY package.json ./
-COPY *.js ./
+COPY package.json *.js ./
+# COPY *.js ./
 RUN npm install
-ENV REDIS_HOST:"redis" \
-    CATALOGUE_HOST:"catalogue" \
-    CATALOGUE_PORT:"8080"
+
+FROM node:24.23.0-alpine3.24
+WORKDIR /app
+EXPOSE 8080
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
+COPY --from=builder /app /app
+USER roboshop
 CMD ["node","server.js"]
