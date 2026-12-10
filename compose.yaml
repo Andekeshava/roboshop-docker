@@ -1,10 +1,12 @@
 services:
   mongodb:
-    image: mongodb:1.0.0  #docker build -t mongodb:1.0.0
+    image: keshava9100/mongodb:1.0.0
     build: ./mongodb # Dockerfile exists in this root folder ./mongodb
     container_name: mongodb # --name mongodb
+    volumes:
+    - mongodb-data:/data/db
   catalogue:
-    image: catalogue:1.0.0
+    image: keshava9100/catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
     depends_on:
@@ -12,15 +14,17 @@ services:
   redis:
     container_name: redis
     image: redis:7.4.12
+    volumes:
+    - redis-data:/data
   user:
-    image: user:1.0.0
+    image: keshava9100/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
     - redis
     - mongodb
   cart:
-    image: cart:1.0.0
+    image: keshava9100/cart:1.0.0
     build: ./cart
     container_name: cart
     environment:
@@ -29,14 +33,16 @@ services:
       CATALOGUE_PORT: "8080"
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: keshava9100/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
+    volumes:
+    - mysql-data:/var/lib/mysql
   shipping:
     build: ./shipping
     container_name: shipping
-    image: shipping:1.0.0
+    image: keshava9100/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -45,13 +51,15 @@ services:
     depends_on:
     - mysql
   rabbitmq:
-    image: rabbitmq:3.13
+    image: keshava9100/rabbitmq:3.13
     container_name: rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
+    volumes:
+    - rabbitmq-data:/var/lib/rabbitmq
   payment:
-    image: payment:1.0.0
+    image: keshava9100/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -64,7 +72,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: keshava9100/frontend:1.0.0 # docker build -t keshava9100/frontend:1.0.0
     build: ./frontend
     container_name: frontend
     ports: # -p 80:80
@@ -81,3 +89,9 @@ networks:
   default:
     driver: bridge
     name: roboshop
+
+volumes:
+  mongodb-data: #docker volumes create mongodb-dataq
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
