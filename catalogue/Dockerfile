@@ -1,16 +1,16 @@
 FROM node:24.23.0-alpine3.24 AS builder
 #create /app directory and move inside /app
 WORKDIR /app
-COPY package.json ./
-COPY *.js ./
+COPY package.json *.js ./
+# COPY *.js ./
 RUN npm install
 
 FROM node:24.23.0-alpine3.24
 WORKDIR /app
-RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
-RUN chown -R roboshop:roboshop /app
-COPY --from=builder /app /app
 EXPOSE 8080
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
+COPY --from=builder /app /app
 USER roboshop
 CMD ["node","server.js"]
 
@@ -18,26 +18,9 @@ CMD ["node","server.js"]
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # FROM node:24.23.0
 # #create /app directory and move inside /app
-# EXPOSE 8080
+# EXPOSE8080
 # WORKDIR /app
 # COPY package.json ./
 # COPY *.js ./
