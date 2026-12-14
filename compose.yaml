@@ -34,6 +34,9 @@ services:
       REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
+    depends_on:
+    - redis
+    - catalogue
   mysql:
     build: ./mysql
     image: keshava9100/mysql:1.0.0
